@@ -1,0 +1,96 @@
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    height: 80px; 
+}
+
+
+.img-logo {
+    text-align: center;
+}
+
+.img-logo img {
+    max-height: 3000px; 
+    width: auto;
+}
+
+.cabecalho .cabecalho input[type="text"] {
+    border: none;
+    border-bottom: 1px solid #000;
+    padding: 1px 0; 
+    width: 200px; 
+    font-size: 14px;
+    outline: none; 
+    margin-top: 10px;
+}
+
+/* Escondendo a imagem da lupa (lupa.png) e mostrando a imagem do ícone do carrinho */
+.img-lupa {
+    display: inline-block; /* Ocupa um pequeno espaço, se você quiser a lupa separada */
+}
+
+.img-lupa img {
+    width: 16px; /* Ajuste o tamanho da sua lupa */
+    margin-left: 5px;
+    vertical-align: middle; /* Alinha a lupa com o input de texto */
+}
+
+/* 3. Estilo do Carrinho (Direita) */
+/* Aqui você precisa ter certeza que a div .img-carrinho e a div da busca (que contém o input) 
+   tenham larguras EQUIVALENTES para que o logo pareça centralizado. */
+.img-carrinho {
+    /* Garante que o lado direito tenha um tamanho comparável ao lado esquerdo (busca) */ 
+    text-align: right; /* Alinha o ícone do carrinho para a direita */
+}
+
+.img-carrinho img {
+    width: 20px; /* Tamanho do ícone do carrinho, menor que o logo */
+    height: 20px;
+}
+
+/* A Habilidade do Flexbox para Centralizar o Logo: */
+/* Para garantir que o logo esteja perfeitamente no centro, mesmo com a busca e o carrinho
+   tendo larguras ligeiramente diferentes, podemos dar a eles o mesmo "poder" de ocupar espaço: */
+.img-lupa,
+.img-logo,
+.img-carrinho {
+    flex-basis: 33.33%; /* Dá a mesma base de largura para os 3 elementos */
+    /* ou use */
+    /* flex: 1; */ 
+}
+
+/* A busca está dentro da div .cabecalho, então o HTML é:
+   <div class="cabecalho">
+       <div class="img-lupa">... input ... </div> 
+       <div class="img-logo">...</div>
+       <div class="img-carrinho">...</div>
+   </div>
+   
+   Você deve aplicar o flex: 1; para a .img-lupa e a .img-carrinho, e centralizar o .img-logo.
+*/
+
+/* O mais simples, baseado no seu HTML original: */
+.cabecalho > div {
+    flex: 1; /* Faz com que todos os três itens (Busca, Logo, Carrinho) ocupem a mesma proporção de espaço */
+    /* Isso garante que o logo esteja perfeitamente no centro */
+}
+
+/* Estilo para a div que contém o input e a lupa (ajuste para o lado esquerdo) */
+.cabecalho > div:first-child {
+    text-align: left;
+}
+
+/* Estilo para o Logo (ajuste para o centro) */
+.cabecalho .img-logo {
+    text-align: center;
+}
+
+/* Estilo para a div do carrinho (ajuste para o lado direito) */
+.cabecalho .img-carrinho {
+    text-align: right;
+}
+
+/* --- Estilos do Grid Container (Área de Produtos) --- */
+
